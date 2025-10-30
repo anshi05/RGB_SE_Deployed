@@ -6,6 +6,7 @@
  */
 "use client"
 import { LandingPage } from "@/components/landing-page"
+import { Suspense } from "react"
 
 /**
  * @overview HomePage component serves as the root page for the application.
@@ -14,5 +15,9 @@ import { LandingPage } from "@/components/landing-page"
  * @returns {JSX.Element} The LandingPage component.
  */
 export default function HomePage() {
-  return <LandingPage />
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <LandingPage />
+    </Suspense>
+  )
 }

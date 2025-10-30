@@ -8,7 +8,6 @@
 
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense, useEffect, useState } from "react"
-import { useSearchParams } from "next/navigation"
 import { Toaster } from "@/components/ui/toaster";
 
 /**
@@ -22,7 +21,6 @@ import { Toaster } from "@/components/ui/toaster";
  * @returns {JSX.Element} A React fragment containing the Suspense boundary and Analytics component.
  */
 export default function ClientLayout({ children }) {
-  const searchParams = useSearchParams()
   const [isClient, setIsClient] = useState(false)
 
   useEffect(() => {
