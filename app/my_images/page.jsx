@@ -32,6 +32,11 @@ export default function MyImagesPage() {
   const { toast } = useToast();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalImage, setModalImage] = useState(null);
+  const [mounted, setMounted] = useState(false); // New state for client-side mounting
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const openImageModal = useCallback((src, title) => {
     setModalImage({ src, title });
@@ -54,7 +59,10 @@ export default function MyImagesPage() {
         description: "Please log in to view your image history.",
         variant: "destructive",
       });
-      router.push('/');
+      // Ensure router.push is only called on client-side
+      if (mounted) {
+        router.push('/');
+      }
       return;
     }
 
@@ -77,11 +85,14 @@ export default function MyImagesPage() {
       setImages(data);
     }
     setLoading(false);
-  }, [router, toast]);
+  }, [router, toast, mounted]);
 
+  // Conditionally call fetchImages only when mounted on client
   useEffect(() => {
-    fetchImages();
-  }, [fetchImages]);
+    if (mounted) {
+      fetchImages();
+    }
+  }, [mounted, fetchImages]);
 
   const handleDeleteImage = useCallback(async (imageId, originalImgUrl, resizedImgUrl) => {
     if (!confirm("Are you sure you want to delete this image and its history?")) return;

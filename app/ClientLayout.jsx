@@ -7,7 +7,7 @@
 "use client"
 
 import { Analytics } from "@vercel/analytics/next"
-import { Suspense } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { Toaster } from "@/components/ui/toaster";
 
@@ -23,14 +23,19 @@ import { Toaster } from "@/components/ui/toaster";
  */
 export default function ClientLayout({ children }) {
   const searchParams = useSearchParams()
+  const [isClient, setIsClient] = useState(false)
+
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
 
   return (
     <>
       {/* Suspense boundary for client-side components to handle loading states */}
       <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
       {/* Vercel Analytics component for tracking usage */}
-      <Analytics />
-      <Toaster />
+      {isClient && <Analytics />}
+      {isClient && <Toaster />}
     </>
   )
 }

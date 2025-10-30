@@ -22,9 +22,16 @@ export default function ResizerRoute() {
   const router = useRouter()
   const [loading, setLoading] = useState(true)
   const [session, setSession] = useState(null);
+  const [mounted, setMounted] = useState(false); // New state for client-side mounting
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Effect to check user authentication status on component mount
   useEffect(() => {
+    if (!mounted) return; // Only run on client-side mount
+
     /**
      * @overview Asynchronously checks if a user session exists with Supabase.
      * If no session is found, the user is redirected to the home page.
@@ -42,7 +49,7 @@ export default function ResizerRoute() {
       }
     }
     checkUser()
-  }, [router]) // Depend on `router` to ensure the effect re-runs if router object changes (though usually stable)
+  }, [router, mounted]) // Depend on `router` and `mounted`
 
   // Display a loading indicator while checking authentication status
   if (loading) {
